@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h4 mb-3">Welcome, {{ user.full_name }}</h1>
+{% if kids %}<div class="row g-3">{% for k in kids %}<div class="col-md-4"><a class="text-decoration-none" href="{{ url_for('parent.child', cid=k.id) }}"><div class="card border-0 shadow-sm"><div class="card-body text-center"><div class="display-4">🧒</div><h2 class="h5 text-dark">{{ k.name }}</h2><span class="btn btn-sm btn-success">Open profile</span></div></div></a></div>{% endfor %}</div>
+{% else %}<div class="card p-5 text-center border-0 shadow-sm text-muted">No child is linked to your account yet. Please ask your Anganwadi worker to register and verify the link.</div>{% endif %}{% endblock %}

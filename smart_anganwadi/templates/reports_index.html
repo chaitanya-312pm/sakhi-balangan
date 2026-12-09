@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h4 mb-3">Reports</h1>
+<form class="row g-2 mb-3" id="rf"><div class="col-auto"><label class="small">From</label><input type="date" class="form-control form-control-sm" name="date_from" value="{{ month_ago }}"></div>
+<div class="col-auto"><label class="small">To</label><input type="date" class="form-control form-control-sm" name="date_to" value="{{ today }}"></div>
+{% if user.role == 'admin' %}<div class="col-auto"><label class="small">Centre</label><select class="form-select form-select-sm" name="centre_id"><option value="">All centres</option>{% for i, n in centres %}<option value="{{ i }}">{{ n }}</option>{% endfor %}</select></div>{% endif %}</form>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><tbody>
+{% for k, label in kinds.items() %}<tr><td>{{ label }}</td><td class="text-end">
+<a class="btn btn-sm btn-outline-danger rep" data-kind="{{ k }}" data-fmt="pdf" href="#"><i class="bi bi-file-pdf"></i> PDF</a>
+<a class="btn btn-sm btn-outline-success rep" data-kind="{{ k }}" data-fmt="xlsx" href="#"><i class="bi bi-file-earmark-excel"></i> Excel</a></td></tr>{% endfor %}</tbody></table></div></div>
+<script>document.querySelectorAll('.rep').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const p=new URLSearchParams(new FormData(document.getElementById('rf')));location.href='/reports/'+a.dataset.kind+'.'+a.dataset.fmt+'?'+p.toString();}));</script>
+{% endblock %}

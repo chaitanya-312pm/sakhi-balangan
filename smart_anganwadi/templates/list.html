@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+ <h1 class="h4 mb-0">{{ title }}</h1>
+ <div class="d-flex flex-wrap gap-2">{% for b in buttons or [] %}<a class="btn btn-{{ b.get('cls','success') }} btn-sm" href="{{ b.url }}">{{ b.label }}</a>{% endfor %}</div></div>
+{% for n in notes or [] %}<div class="alert alert-warning py-2 small">{{ n }}</div>{% endfor %}
+{% if search or filters %}<form method="get" class="row g-2 mb-3">
+ {% if search %}<div class="col-auto"><input name="q" class="form-control form-control-sm" placeholder="Search..." value="{{ request.args.get('q','') }}"></div>{% endif %}
+ {% for f in filters or [] %}<div class="col-auto">{% if f.type == 'select' %}<select name="{{ f.name }}" class="form-select form-select-sm"><option value="">{{ f.label }}: all</option>
+  {% for ov, ol in f.options %}<option value="{{ ov }}" {{ 'selected' if request.args.get(f.name) == ov|string }}>{{ ol }}</option>{% endfor %}</select>
+ {% else %}<input name="{{ f.name }}" type="{{ f.type }}" class="form-control form-control-sm" title="{{ f.label }}" value="{{ request.args.get(f.name,'') }}">{% endif %}</div>{% endfor %}
+ <div class="col-auto"><button class="btn btn-sm btn-outline-success">Apply</button> <a class="btn btn-sm btn-link" href="{{ request.path }}">Reset</a></div></form>{% endif %}
+{% if rows %}
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead class="table-light"><tr>{% for k, l in cols %}<th>{{ l }}</th>{% endfor %}{% if actions %}<th></th>{% endif %}</tr></thead><tbody>
+{% for r in rows %}<tr>{% for k, l in cols %}<td>{% set v = r[k] %}{% if k in ('status','state','done','joined') or v in ['present','absent'] %}{{ badge(v) }}{% else %}<span data-i18n-ignore>{{ v if v is not none and v != '' else '—' }}</span>{% endif %}</td>{% endfor %}
+{% if actions %}<td class="text-nowrap text-end">{% for a in actions %}{% if not a.get('when') or a.when(r) %}
+ {% if a.get('method') == 'post' %}<form class="d-inline" method="post" action="{{ a.url.format(id=r['id']) }}" {% if a.get('confirm') %}data-confirm="{{ a.confirm }}"{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-sm btn-{{ a.get('cls','secondary') }}">{{ a.label }}</button></form>
+ {% else %}<a class="btn btn-sm btn-{{ a.get('cls','secondary') }}" href="{{ a.url.format(id=r['id']) }}">{{ a.label }}</a>{% endif %}{% endif %}{% endfor %}</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div></div>
+{% if pages > 1 %}{% set a = request.args.to_dict() %}<nav class="mt-3"><ul class="pagination pagination-sm">
+{% for p in range(1, pages + 1) %}{% set _ = a.update({'page': p}) %}<li class="page-item {{ 'active' if p == page }}"><a class="page-link" href="{{ request.path }}?{{ a|urlencode }}">{{ p }}</a></li>{% endfor %}</ul></nav>{% endif %}
+{% else %}<div class="card border-0 shadow-sm text-center p-5 text-muted"><i class="bi bi-inbox fs-1"></i><p class="mb-0">Nothing to show yet.</p></div>{% endif %}
+{% endblock %}

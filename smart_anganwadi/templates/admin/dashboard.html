@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import stat, chart %}{% block content %}
+<h1 class="h4 mb-3">Administrator overview</h1>
+<div class="row g-3 mb-3">{{ stat('Active centres', s.centres, 'building') }}{{ stat('Registered children', s.children, 'emoji-smile', 'warning') }}{{ stat('Workers', s.workers, 'person-badge', 'info') }}{{ stat('Parents', s.parents, 'people') }}
+{{ stat('Community members', s.community, 'heart', 'danger') }}{{ stat("Present today", s.present ~ ' / ' ~ s.marked, 'check2-circle') }}{{ stat('Overall attendance', s.pct ~ '%', 'percent', 'warning') }}{{ stat('Meals served (30 days)', s.served30, 'egg-fried', 'info') }}</div>
+<div class="row g-3 mb-3"><div class="col-md-4"><a class="text-decoration-none" href="{{ url_for('admin.requests') }}"><div class="alert alert-warning mb-0"><strong>{{ s.pending }}</strong> pending stock requests</div></a></div>
+<div class="col-md-4"><a class="text-decoration-none" href="{{ url_for('admin.inventory', low=1) }}"><div class="alert alert-danger mb-0"><strong>{{ s.low }}</strong> centres with low inventory</div></a></div>
+<div class="col-md-4"><a class="text-decoration-none" href="{{ url_for('admin.volunteers') }}"><div class="alert alert-info mb-0"><strong>{{ s.pend_vol }}</strong> volunteer / <strong>{{ s.pend_don }}</strong> donation approvals</div></a></div></div>
+<div class="row g-3 mb-3"><div class="col-lg-6">{{ chart('c1','bar',att_labels,att_sets,'Attendance, last 7 recorded days') }}</div>
+<div class="col-lg-3">{{ chart('c2','doughnut',enr_labels,enr_sets,'Children per centre') }}</div><div class="col-lg-3">{{ chart('c3','bar',enr_labels,nut_sets,'Nutrition served (30 days)') }}</div></div>
+<div class="row g-3"><div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h6>Low-stock items</h6>
+{% for i in low %}<div class="small">{{ i.centre }}: <strong>{{ i.item }}</strong> {{ i.quantity }}/{{ i.min_level }} {{ i.unit }}</div>{% else %}<span class="text-muted small">All stock levels are fine.</span>{% endfor %}</div></div></div>
+<div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h6>Recent platform activity</h6>{% for r in recent %}<div class="small text-muted">{{ r.created_at }} · <strong>{{ r.who }}</strong> · {{ r.action }}</div>{% else %}<span class="text-muted small">No activity yet.</span>{% endfor %}</div></div></div></div>
+{% endblock %}

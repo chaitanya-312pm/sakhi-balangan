@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h4">Growth history</h1>
+{% if growth %}<div class="card border-0 shadow-sm mb-3"><div class="card-body"><canvas id="gc" height="90"></canvas></div></div>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Date</th><th>Height (cm)</th><th>Weight (kg)</th><th>Change (kg)</th><th>Remarks</th></tr></thead><tbody>
+{% for r in growth %}<tr><td>{{ r.date }}</td><td>{{ r.height_cm }}</td><td>{{ r.weight_kg }}</td><td>{{ r.change if r.change is not none else '—' }}</td><td>{{ r.remarks or '' }}</td></tr>{% endfor %}</tbody></table></div></div>
+<p class="small text-muted mt-2">Measurements are for information only and are not a medical diagnosis. Please talk to your Anganwadi worker or a doctor with any concern.</p>
+<a class="btn btn-sm btn-outline-success" href="{{ url_for('reports.download', kind='parent_growth', fmt='pdf', child_id=child.id) }}">Download PDF</a>
+<script>new Chart(document.getElementById('gc'),{type:'line',data:{labels:{{ g_labels|tojson }},datasets:[{label:'Weight (kg)',data:{{ g_weight|tojson }},borderColor:'#2e8b57',yAxisID:'y'},{label:'Height (cm)',data:{{ g_height|tojson }},borderColor:'#f4c542',yAxisID:'y1'}]},options:{scales:{y:{position:'left'},y1:{position:'right',grid:{drawOnChartArea:false}}}}});</script>
+{% else %}<div class="card p-5 text-center text-muted border-0 shadow-sm">No growth measurements recorded yet.</div>{% endif %}{% endblock %}

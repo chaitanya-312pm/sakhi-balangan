@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h2 text-success mb-4">Contact Us</h1><div class="row g-4"><div class="col-md-6"><div class="card border-0 shadow-sm"><div class="card-body">
+{% for e in errors %}<div class="alert alert-danger py-2">{{ e }}</div>{% endfor %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{% for f in spec %}<div class="mb-3"><label class="form-label">{{ f.label }}</label>{% if f.type == 'textarea' %}<textarea class="form-control" name="{{ f.name }}" rows="4" maxlength="2000">{{ data.get(f.name,'') }}</textarea>{% else %}<input class="form-control" type="{{ f.get('type','text') }}" name="{{ f.name }}" value="{{ data.get(f.name,'') }}">{% endif %}</div>{% endfor %}
+<button class="btn btn-success">Send message</button></form></div></div></div>
+<div class="col-md-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Organisation</h2><p>Email: contact@smartanganwadi.example<br>Phone: +91 00000 00000<br>Address: 1 Demo Road, Fictional Nagar, Bengaluru (all fictional)</p>
+<h2 class="h6">Demo centres</h2>{% for c in centres %}<p class="small mb-2"><strong>{{ c.name }}</strong><br>{{ c.address }}<br>{{ c.contact or '' }}</p>{% endfor %}</div></div></div></div>{% endblock %}

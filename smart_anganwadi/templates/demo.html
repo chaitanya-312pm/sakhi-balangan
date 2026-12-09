@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3 text-success">Demo credentials (developer / demo only)</h1>
+<div class="alert alert-warning">All people, centres and records are <strong>fictional sample data</strong>. Disable this page with <code>DEMO_MODE=0</code> before real use.</div>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Role</th><th>Username</th><th>Password</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Administrator</td><td>admin</td><td>Admin@123</td><td>All centres</td></tr>
+<tr><td>Worker</td><td>worker1</td><td>Worker@123</td><td>Centre AWC-001 (worker2..worker5 use the same password; worker3/4 = AWC-002, worker5 = AWC-003)</td></tr>
+<tr><td>Parent A</td><td>parent_a</td><td>Parent@123</td><td>Linked to Child A1 &amp; A2 only</td></tr>
+<tr><td>Parent B</td><td>parent_b</td><td>Parent@123</td><td>Linked to Child B1 &amp; B2 only (same centre as Parent A, for privacy testing)</td></tr>
+<tr><td>Community member</td><td>community1</td><td>Comm@123</td><td>Approved volunteer. community2 = pending applicant</td></tr>
+</tbody></table></div></div>{% endblock %}

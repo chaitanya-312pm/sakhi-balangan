@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h4">Notifications</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-sm btn-outline-success">Mark all as read</button></form></div>
+{% for n in rows %}<div class="card border-0 shadow-sm mb-2 {{ 'border-start border-4 border-warning' if n.state == 'new' }}"><div class="card-body py-2"><strong>{{ n.title }}</strong> <span class="text-muted small float-end">{{ n.created_at }}</span><div class="small">{{ n.body or '' }}</div></div></div>
+{% else %}<div class="card p-5 text-center text-muted border-0 shadow-sm">No notifications yet.</div>{% endfor %}
+{% if pages > 1 %}<div class="small">{% for p in range(1, pages+1) %}<a class="me-2" href="?page={{ p }}">{{ p }}</a>{% endfor %}</div>{% endif %}
+{% endblock %}

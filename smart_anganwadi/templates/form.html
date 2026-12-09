@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7"><div class="card border-0 shadow-sm"><div class="card-body p-4">
+<h1 class="h4 mb-3">{{ title }}</h1>
+{% if note %}<div class="alert alert-info py-2">{{ note }}</div>{% endif %}
+{% for e in errors %}<div class="alert alert-danger py-2">{{ e }}</div>{% endfor %}
+<form method="post" novalidate {% if spec|selectattr('type','equalto','file')|list %}enctype="multipart/form-data"{% endif %} data-loading>
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{% for f in spec %}{% set t = f.get('type','text') %}{% set v = data.get(f.name, '') %}{% if v is none %}{% set v = '' %}{% endif %}
+<div class="mb-3"><label class="form-label" for="f_{{ f.name }}">{{ f.label }}{% if f.get('required', True) and t != 'file' %} <span class="text-danger">*</span>{% endif %}</label>
+{% if t == 'select' %}<select class="form-select" id="f_{{ f.name }}" name="{{ f.name }}"><option value="">-- choose --</option>
+ {% for ov, ol in f.options %}<option value="{{ ov }}" {{ 'selected' if v|string == ov|string }}>{{ ol }}</option>{% endfor %}</select>
+{% elif t == 'textarea' %}<textarea class="form-control" id="f_{{ f.name }}" name="{{ f.name }}" rows="3" maxlength="2000">{{ v }}</textarea>
+{% elif t == 'file' %}<input class="form-control" type="file" id="f_{{ f.name }}" name="{{ f.name }}" accept=".pdf,.png,.jpg,.jpeg">
+{% else %}<input class="form-control" id="f_{{ f.name }}" name="{{ f.name }}" maxlength="200" autocomplete="{{ 'new-password' if t == 'password' else 'off' }}"
+ type="{{ {'int':'number','number':'number'}.get(t, t) }}" {% if t in ('number','int') %}step="{{ 'any' if t == 'number' else 1 }}"{% endif %}
+ {% if f.min is defined %}min="{{ f.min }}"{% endif %} {% if f.max is defined %}max="{{ f.max }}"{% endif %} {% if t != 'password' %}value="{{ v }}"{% endif %}>{% endif %}</div>
+{% endfor %}
+<button class="btn btn-success">{{ submit }}</button>{% if back %} <a class="btn btn-link" href="{{ back }}">Cancel</a>{% endif %}
+</form>
+{% if links %}<hr>{% for l, u in links %}<a class="me-3" href="{{ u }}">{{ l }}</a>{% endfor %}{% endif %}
+{% if mine %}<hr><h6>My proposals</h6><ul class="small">{% for m in mine %}<li>{{ m.title }} - {{ m.status }} ({{ m.created_at }})</li>{% endfor %}</ul>{% endif %}
+</div></div></div></div>
+{% endblock %}

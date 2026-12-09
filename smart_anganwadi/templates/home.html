@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero rounded-4 p-5 mb-5"><div class="row align-items-center"><div class="col-lg-8">
+<h1 class="display-5 fw-bold">Sakhi And Balangan</h1><p class="lead">A secure, simple digital platform for Anganwadi centres: attendance, nutrition, growth monitoring, learning, inventory and parent communication in one place.</p>
+<a class="btn btn-success btn-lg me-2" href="{{ url_for('auth.login') }}">Login</a><a class="btn btn-outline-success btn-lg" href="{{ url_for('public.page', slug='services') }}">Our services</a></div>
+<div class="col-lg-4 d-none d-lg-block text-center display-1">🌱👧👦</div></div></section>
+<div class="row g-3 mb-5 text-center">
+{% for n, l in [(stats.centres,'Active centres'),(stats.children,'Enrolled children'),(stats.meals,'Meals recorded'),(stats.volunteers,'Approved volunteers')] %}
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="display-6 text-success">{{ n }}</div><div class="text-muted">{{ l }}</div></div></div></div>{% endfor %}
+<div class="col-12 small text-muted">Live figures from the database (currently fictional demo data).</div></div>
+<div class="row g-4 mb-5"><div class="col-md-6"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><h2 class="h4">Our mission</h2><p>Reduce paperwork so Anganwadi workers can spend more time with children, and keep families informed.</p></div></div></div>
+<div class="col-md-6"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><h2 class="h4">Our vision</h2><p>Every Anganwadi centre supported by simple, secure and affordable digital tools.</p></div></div></div></div>
+<h2 class="h4 mb-3">Key features</h2><div class="row g-3 mb-5">
+{% for i, t, d in [('people','Child management','Profiles, guardians, enrolment'),('check2-square','Attendance','One-tap daily marking and reports'),('egg-fried','Nutrition','Menus and distribution tracking'),('graph-up','Growth monitoring','Charts and follow-up flags'),('palette','Early learning','Activities and worksheets'),('chat-dots','Parent communication','Private, child-specific updates'),('box-seam','Inventory','Stock, low alerts, requests'),('shield-lock','Privacy first','Strict parent-child data isolation')] %}
+<div class="col-6 col-lg-3"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><i class="bi bi-{{ i }} fs-2 text-success"></i><h3 class="h6 mt-2">{{ t }}</h3><p class="small text-muted mb-0">{{ d }}</p></div></div></div>{% endfor %}</div>
+<div class="card border-0 bg-cream p-4 mb-4"><h2 class="h4">Why Sakhi And Balangan?</h2><p class="mb-3">Saves time, reduces paperwork, improves records, and supports community participation, while essential child-welfare information stays free for families.</p>
+<div><a class="btn btn-success me-2" href="{{ url_for('auth.register') }}">Join as community member</a><a class="btn btn-outline-success" href="{{ url_for('public.entrepreneurship') }}">Business model</a></div></div>
+<p class="small text-muted">{{ note }}</p>{% endblock %}

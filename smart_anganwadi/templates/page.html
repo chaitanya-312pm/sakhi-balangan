@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h2 text-success mb-4">{{ title }}</h1>
+{% for h, body in sections %}<div class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h5">{{ h }}</h2>
+{% if body is string %}<p class="mb-0">{{ body }}</p>{% else %}<ul class="mb-0">{% for i in body %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</div></div>{% endfor %}
+{% endblock %}

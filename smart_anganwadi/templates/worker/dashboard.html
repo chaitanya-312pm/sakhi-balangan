@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import stat %}{% block content %}
+<h1 class="h4">{{ centre.name }}</h1><p class="text-muted small">{{ centre.address }} · {{ centre.operating_hours or '' }}</p>
+<div class="row g-3 mb-3">{{ stat('Enrolled children', enrolled, 'emoji-smile') }}{{ stat('Present today', pres, 'check2-circle') }}{{ stat('Absent today', absn, 'x-circle', 'danger') }}{{ stat('Attendance today', (pct ~ '%') if pct is not none else 'Not marked', 'percent', 'warning') }}</div>
+<div class="d-flex flex-wrap gap-2 mb-3"><a class="btn btn-success btn-lg" href="{{ url_for('worker.attendance') }}"><i class="bi bi-check2-square"></i> Mark attendance{% if unmarked %} ({{ unmarked }} left){% endif %}</a>
+<a class="btn btn-outline-success btn-lg" href="{{ url_for('worker.child_new') }}">Register child</a><a class="btn btn-outline-success btn-lg" href="{{ url_for('worker.distribution_new') }}">Record food</a><a class="btn btn-outline-success btn-lg" href="{{ url_for('worker.growth_new') }}">Add measurement</a></div>
+<div class="row g-3"><div class="col-lg-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6>Today's food menu</h6>{% for m in menus %}<div class="small"><strong>{{ m.meal }}:</strong> {{ m['items'] }}</div>{% else %}<span class="text-muted small">No menu added today. <a href="{{ url_for('worker.menu_new') }}">Add</a></span>{% endfor %}</div></div></div>
+<div class="col-lg-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6>Upcoming activities</h6>{% for a in acts %}<div class="small">{{ a.activity_date }} · {{ a.category }}: {{ a.title }}</div>{% else %}<span class="text-muted small">None planned.</span>{% endfor %}</div></div></div>
+<div class="col-lg-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h6>Alerts</h6>
+{% for i in low %}<div class="small text-danger">Low stock: {{ i.name }} ({{ i.quantity }} {{ i.unit }})</div>{% endfor %}
+{% if open_q %}<div class="small"><a href="{{ url_for('worker.queries') }}">{{ open_q }} pending parent queries</a></div>{% endif %}
+{% for o in overdue %}<div class="small text-warning-emphasis">Measurement overdue: {{ o.name }}</div>{% endfor %}
+{% if not low and not open_q and not overdue %}<span class="text-muted small">Nothing urgent.</span>{% endif %}</div></div></div>
+<div class="col-12"><div class="card border-0 shadow-sm"><div class="card-body"><h6>Recent announcements</h6>{% for a in anns %}<div class="small">{{ a.created_at }} · {{ a.title }}</div>{% else %}<span class="text-muted small">None.</span>{% endfor %}</div></div></div></div>
+{% endblock %}
